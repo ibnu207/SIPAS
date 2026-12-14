@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPAS | Sistem Pengelolaan Arsip Surat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-emblem">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 5 L91 28 L91 72 L50 95 L9 72 L9 28 Z"
+          fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M50 20 L77 36 L77 64 L50 80 L23 64 L23 36 Z"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="50" cy="50" r="9" fill="currentColor"/>
+      </svg>
+    </div>
+    <h2>SIPAS</h2>
+    <p>System Loading...</p>
+    <div class="loading-line"><span></span></div>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="loginPage" class="login-page hidden">
+    <div class="login-card">
+      <div class="brand-icon">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 5 L91 28 L91 72 L50 95 L9 72 L9 28 Z"
+            fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M50 20 L77 36 L77 64 L50 80 L23 64 L23 36 Z"
+            fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="50" cy="50" r="10" fill="currentColor"/>
+        </svg>
+      </div>
+      <h1>SIPAS</h1>
+      <p class="subtitle">Sistem Informasi Pengelolaan Arsip Surat</p>
+
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="username" type="text"
+          placeholder="Masukkan username" required>
+
+        <label>Password</label>
+        <input id="password" type="password"
+          placeholder="Masukkan password" required>
+
+        <p id="loginError" class="error"></p>
+        <button type="submit" class="primary-btn">LOGIN</button>
+      </form>
+
+      <p class="copyright">Designed & Developed by Ibnu</p>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="small-logo">◇</div>
+        <div>
+          <h2>SIPAS</h2>
+          <small>Management System</small>
+        </div>
+      </div>
+
+      <p class="menu-label">MENU UTAMA</p>
+
+      <button class="nav-btn active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+
+      <button class="nav-btn" data-page="masuk">
+        <span>↙</span> Surat Masuk
+      </button>
+
+      <button class="nav-btn" data-page="keluar">
+        <span>↗</span> Surat Keluar
+      </button>
+
+      <button class="nav-btn" data-page="arsip">
+        <span>▤</span> Semua Arsip
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="profile-mini">
+          <div class="avatar">I</div>
+          <div>
+            <b>Ibnu</b>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">
+          ⇥ Keluar Aplikasi
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle">☰</button>
+        <div>
+          <h3 id="pageHeading">Dashboard</h3>
+          <small>Sistem Pengelolaan Arsip Surat</small>
+        </div>
+        <div class="top-user">
+          <span class="status-dot"></span>
+          Administrator
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page">
+          <div class="welcome">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1>Selamat Datang</h1>
+              <p>Kelola administrasi surat dengan lebih terstruktur.</p>
+            </div>
+            <div class="welcome-symbol">✧</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">↙</span>
+              <p>Total Surat Masuk</p>
+              <h2 id="totalMasuk">0</h2>
+              <small>Arsip surat masuk</small>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">↗</span>
+              <p>Total Surat Keluar</p>
+              <h2 id="totalKeluar">0</h2>
+              <small>Arsip surat keluar</small>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">▤</span>
+              <p>Total Seluruh Arsip</p>
+              <h2 id="totalArsip">0</h2>
+              <small>Keseluruhan dokumen</small>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Aktivitas Arsip Terbaru</h3>
+                <p>Daftar surat yang terakhir disimpan.</p>
+              </div>
+              <button class="text-btn" data-goto="arsip">Lihat Semua →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nomor Surat</th>
+                    <th>Perihal</th>
+                    <th>Jenis</th>
+                    <th>Tanggal</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SURAT MASUK -->
+        <section id="masukPage" class="page hidden">
+          <div class="page-intro">
+            <h1>Surat Masuk</h1>
+            <p>Tambah dan kelola dokumen surat masuk.</p>
+          </div>
+          <div class="panel">
+            <h3 id="formTitleMasuk">Tambah Surat Masuk</h3>
+            <form id="masukForm" class="letter-form">
+              <input type="hidden" id="masukId">
+
+              <div class="form-grid">
+                <div>
+                  <label>Nomor Surat</label>
+                  <input id="masukNomor" required placeholder="Nomor surat">
+                </div>
+                <div>
+                  <label>Asal Surat</label>
+                  <input id="masukAsal" required placeholder="Instansi pengirim">
+                </div>
+                <div>
+                  <label>Tanggal Surat</label>
+                  <input id="masukTanggal" type="date" required>
+                </div>
+                <div>
+                  <label>Tanggal Diterima</label>
+                  <input id="masukTerima" type="date" required>
+                </div>
+              </div>
+
+              <label>Perihal Surat</label>
+              <textarea id="masukPerihal" required placeholder="Tuliskan perihal surat"></textarea>
+
+              <label>Upload Lampiran</label>
+              <input id="masukFile" type="file" multiple>
+              <small class="hint">Bisa memilih lebih dari satu dokumen.</small>
+
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">Simpan Surat</button>
+                <button class="secondary-btn" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Data Surat Masuk</h3>
+              <input class="search-input" id="searchMasuk" placeholder="Cari surat...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th><th>Nomor Surat</th><th>Asal Surat</th>
+                    <th>Perihal</th><th>Tanggal</th><th>Lampiran</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="masukTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SURAT KELUAR -->
+        <section id="keluarPage" class="page hidden">
+          <div class="page-intro">
+            <h1>Surat Keluar</h1>
+            <p>Tambah dan kelola dokumen surat keluar.</p>
+          </div>
+          <div class="panel">
+            <h3 id="formTitleKeluar">Tambah Surat Keluar</h3>
+            <form id="keluarForm" class="letter-form">
+              <input type="hidden" id="keluarId">
+
+              <div class="form-grid">
+                <div>
+                  <label>Nomor Surat</label>
+                  <input id="keluarNomor" required placeholder="Nomor surat">
+                </div>
+                <div>
+                  <label>Tujuan Surat</label>
+                  <input id="keluarTujuan" required placeholder="Instansi tujuan">
+                </div>
+                <div>
+                  <label>Tanggal Surat</label>
+                  <input id="keluarTanggal" type="date" required>
+                </div>
+                <div>
+                  <label>Penandatangan</label>
+                  <input id="keluarPenanda" placeholder="Nama penandatangan">
+                </div>
+              </div>
+
+              <label>Perihal Surat</label>
+              <textarea id="keluarPerihal" required placeholder="Tuliskan perihal surat"></textarea>
+
+              <label>Upload Lampiran</label>
+              <input id="keluarFile" type="file" multiple>
+              <small class="hint">Bisa memilih lebih dari satu dokumen.</small>
+
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">Simpan Surat</button>
+                <button class="secondary-btn" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Data Surat Keluar</h3>
+              <input class="search-input" id="searchKeluar" placeholder="Cari surat...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th><th>Nomor Surat</th><th>Tujuan</th>
+                    <th>Perihal</th><th>Tanggal</th><th>Lampiran</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="keluarTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEMUA ARSIP -->
+        <section id="arsipPage" class="page hidden">
+          <div class="page-intro">
+            <h1>Semua Arsip</h1>
+            <p>Melihat seluruh dokumen surat yang telah disimpan.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Daftar Seluruh Arsip</h3>
+              <input id="searchArsip" class="search-input" placeholder="Cari arsip...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th><th>Nomor Surat</th><th>Perihal</th>
+                    <th>Jenis</th><th>Tanggal</th><th>Lampiran</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="arsipTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          SIPAS © 2026 | Designed & Developed by Ibnu
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
